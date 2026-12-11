@@ -11,13 +11,14 @@ server.tool(
   { description: z.string() },
   async ({ description }) => {
     const text = description.toLowerCase();
-
-    
     const matched: string[] = [];
-
+    for (const skill of mySkills){
+        if (text.includes(skill)) {
+            matched.push(skill);
+        }
+    }
     const result = `Совпало ${matched.length} из ${mySkills.length}: ${matched.join(", ")}`;
     return { content: [{ type: "text", text: result }] };
-  })
-);
+  });
 
 await server.connect(new StdioServerTransport());
