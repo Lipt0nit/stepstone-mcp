@@ -1,0 +1,23 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const server = new McpServer({ name: "stepstone-mcp", version: "0.1.0" });
+const mySkills = ["html", "css", "php", "java", "mysql", "javascript", "typescript", "git"];
+
+server.tool(
+  "match_job",
+  "Checks which of my skills appear in a job description",
+  { description: z.string() },
+  async ({ description }) => {
+    const text = description.toLowerCase();
+
+    
+    const matched: string[] = [];
+
+    const result = `Совпало ${matched.length} из ${mySkills.length}: ${matched.join(", ")}`;
+    return { content: [{ type: "text", text: result }] };
+  })
+);
+
+await server.connect(new StdioServerTransport());
