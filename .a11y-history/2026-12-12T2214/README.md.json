@@ -1,0 +1,39 @@
+{
+  "skill": "markdown-scanner",
+  "scope": [
+    "D:\\gitportfolio\\stepstone-mcp\\README.md"
+  ],
+  "findings": [
+    {
+      "rule": "MD-TABLE-001",
+      "wcag": "1.3.1 A",
+      "severity": "moderate",
+      "location": "README.md:13",
+      "summary": "The tools table has no descriptive sentence immediately before it.",
+      "fix": "Add a brief introduction before the table, such as: “The table below lists the available tool and what it does.”",
+      "evidence": "| Tool | Description |"
+    },
+    {
+      "rule": "MD-LANGUAGE-001",
+      "wcag": "n/a",
+      "severity": "minor",
+      "confidence": "medium",
+      "location": "README.md:23",
+      "summary": "“ES modules” is technical jargon without an explanation on first use.",
+      "fix": "Add a short explanation, such as “ES modules (JavaScript’s standard import/export system).”",
+      "evidence": "- TypeScript (Node.js, ES modules)"
+    }
+  ],
+  "passed": [
+    "Domain 1: Descriptive links",
+    "Domain 2: Image alt text",
+    "Domain 3: Heading hierarchy",
+    "Domain 5: Emoji (leave unchanged)",
+    "Domain 6: Mermaid and ASCII diagrams",
+    "Domain 7: Em-dash and en-dash normalization",
+    "Domain 8: Anchor links"
+  ],
+  "notes": [
+    "Markdownlint reported 43 style issues not mapped to the nine accessibility domains: 31 MD009, 11 MD013, and 1 MD040."
+  ]
+}
