@@ -11,9 +11,10 @@ server.tool(
   { description: z.string() },
   async ({ description }) => {
     const text = description.toLowerCase();
+    const words = text.split(/[^a-z0-9]+/);
     const matched: string[] = [];
     for (const skill of mySkills){
-        if (text.includes(skill)) {
+        if (words.includes(skill)) {
             matched.push(skill);
         }
     }
