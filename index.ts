@@ -1,9 +1,11 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { readFileSync } from "node:fs";
 import { z } from "zod";
 
 const server = new McpServer({ name: "stepstone-mcp", version: "0.1.0" });
-const mySkills = ["html", "css", "php", "java", "mysql", "javascript", "typescript", "git"];
+const skillsPath = new URL("./skills.json", import.meta.url);
+const mySkills: string[] = JSON.parse(readFileSync(skillsPath, "utf-8"));
 
 server.tool(
   "match_job",
