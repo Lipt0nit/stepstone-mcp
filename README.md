@@ -80,7 +80,7 @@ const mySkills = ["html", "css", "php", "java", "mysql", "javascript", "typescri
  
 ## Roadmap
  
-- [ ] Match whole words only (so `java` no longer matches `JavaScript`)
+- [x] Match whole words only (so `java` no longer matches `JavaScript`)
 - [ ] Load skills from a config file instead of the source code
 - [ ] `search_jobs` and `get_job` tools, fed by StepStone job alert emails
 - [ ] Store jobs and application status in MySQL
