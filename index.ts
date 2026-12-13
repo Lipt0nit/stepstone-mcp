@@ -4,14 +4,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
+import { parseJobEmail, type Job } from "./parser.js";
 
-interface Job {
-  id: string;
-  title: string;
-  company: string;
-  location: string;
-  url: string;
-}
 const jobs: Job[] = [
   { id: "1", title: "Junior Webentwickler (m/w/d)", company: "Beispiel GmbH", location: "Aachen", url: "https://example.com/job/1" },
   { id: "2", title: "Fullstack Developer", company: "Muster AG", location: "Köln", url: "https://example.com/job/2" },
@@ -34,9 +28,10 @@ server.tool(
             matched.push(skill);
         }
     }
-    const result = `Совпало ${matched.length} из ${mySkills.length}: ${matched.join(", ")}`;
+    const result = `Matched ${matched.length} from ${mySkills.length}: ${matched.join(", ")}`;
     return { content: [{ type: "text", text: result }] };
 });
+
 server.tool(
   "search_jobs",
   "Searches saved jobs by a word in the job title",
@@ -56,6 +51,22 @@ server.tool(
       : found.map(j => `${j.title} | ${j.company} | ${j.location} | ${j.url}`).join("\n");
 
     return { content: [{ type: "text", text }] };
+  }
+);
+
+server.tool(
+  "add_job_from_email",
+  "Parses the text of a StepStone job email and saves the job",
+  { email: z.string() },
+  async ({ email }) => {
+    const job = parseJobEmail(email);
+
+    if (job === null) {
+      return { content: [{ type: "text", text: "Не удалось распознать вакансию в письме" }] };
+    }
+
+    jobs.push(job);
+    return { content: [{ type: "text", text: `Добавлено: ${job.title} | ${job.company}` }] };
   }
 );
 

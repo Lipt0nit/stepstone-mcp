@@ -7,37 +7,42 @@ export interface Job {
   salary?: string;
 }
 
-function getValue(lines: string[], key: string): string {
-  const pattern = new RegExp(`^${key}\\s{2,}(.+)$`);
-  for (const line of lines) {
-    const match = line.match(pattern);
-    if (match) {
-      return match[1].trim();
-    }
-  }
-  return "";
+function getValue(text: string, key: string): string {
+  const match = text.match(new RegExp(`\\b${key}\\s{2,}(.+?)(?:\\s{2,}|$)`));
+  return match ? match[1].trim() : "";
 }
 
 export function parseJobEmail(email: string): Job | null {
-  const lines = email
-    .split("\n")
-    .map(line => line.trim())
-    .filter(line => line.length > 0);
+  // Переносы строк и табуляции превращаем в пробелы,
+  // так письмо выглядит одинаково и из Gmail, и при копировании вручную
+  const text = email.replace(/[\r\n\t]+/g, " ");
 
-  const companyIndex = lines.findIndex(line => /^company\s{2,}/.test(line));
-  if (companyIndex < 1) {
+  const companyMatch = text.match(/\bcompany\s{2,}(.+?)(?:\s{2,}|$)/);
+  if (companyMatch === null) {
     return null;
   }
+  const company = companyMatch[1].trim();
 
-  const title = lines[companyIndex - 1];
-  const company = getValue(lines, "company");
+  // Название стоит в последнем куске текста перед словом "company"
+  const before = text.slice(0, companyMatch.index).trim();
+  const chunks = before.split(/\s{2,}/);
+  let title = chunks[chunks.length - 1];
+
+  // В начале этого куска стоит имя компании, его убираем
+  if (title.startsWith(company)) {
+    title = title.slice(company.length).trim();
+  }
+
+  if (title === "") {
+    return null;
+  }
 
   return {
     id: `${company} - ${title}`,
     title,
     company,
-    location: getValue(lines, "location"),
+    location: getValue(text, "location"),
     url: "",
-    salary: getValue(lines, "salary"),
+    salary: getValue(text, "salary"),
   };
 }
