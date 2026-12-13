@@ -70,4 +70,20 @@ server.tool(
   }
 );
 
+server.tool(
+  "add_job",
+  "Saves one job. Claude reads the email and passes the fields in",
+  {
+    title: z.string(),
+    company: z.string(),
+    location: z.string(),
+    salary: z.string().optional(),
+    url: z.string().optional(),
+  },
+  async ({ title, company, location, salary, url }) => {
+    jobs.push({ id: `${company} - ${title}`, title, company, location, url: url ?? "", salary });
+    return { content: [{ type: "text", text: `Добавлено: ${title} | ${company}` }] };
+  }
+);
+
 await server.connect(new StdioServerTransport());
