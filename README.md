@@ -99,7 +99,7 @@ skills:
 
 - [x] Match whole words only (so `java` no longer matches `JavaScript`)
 - [x] Load skills from a config file instead of the source code
-- [ ] `search_jobs` and `get_job` tools, fed by StepStone job alert emails
+- [x] `search_jobs` and `get_job` tools, fed by StepStone job alert emails
 - [ ] Store jobs and application status in MySQL
 - [ ] Small web page (HTML/CSS + TypeScript) to browse saved jobs
 
